@@ -2,7 +2,7 @@
 
 REST API Rumarapi menggunakan Express, TypeScript, dan Prisma. Database yang dituju adalah PostgreSQL.
 
-> Migrasi awal mengikuti ERD PostgreSQL RumaRapi v1.1 dan ditujukan untuk database kosong. Modul API lama masih menggunakan model MySQL lama sehingga build belum berhasil sampai modul tersebut disesuaikan.
+> Server utama menjalankan API akun PostgreSQL. Migrasi awal ditujukan untuk database kosong.
 
 ## Persiapan lokal
 
@@ -40,12 +40,11 @@ psql -h localhost -p 5432 -U user -d rumarapi -c 'SELECT current_database(), cur
 | --- | --- |
 | `PORT` | Port HTTP API, default `7001`. |
 | `JWT_SECRET` | Kunci rahasia untuk JWT. |
-| `API_TOKEN_ISSUER_KEY` | Kunci penerbitan token API. Gunakan nilai yang berbeda dari `JWT_SECRET`. |
 | `EMAIL_USER`, `EMAIL_PASSWORD` | Kredensial untuk fitur email. |
 
 ## Menjalankan API
 
-Migrasi PostgreSQL tersedia di `prisma/migrations/`. Migrasi MySQL lama disimpan di `prisma/legacy-mysql/` sebagai arsip. Jangan terapkan migrasi awal ke database yang sudah berisi data tanpa rencana migrasi data.
+Migrasi PostgreSQL tersedia di `prisma/migrations/`. Jangan terapkan migrasi awal ke database yang sudah berisi data tanpa rencana migrasi data.
 
 Untuk database lokal baru, instal dependensi, buat Prisma Client, terapkan migrasi, lalu jalankan server.
 
@@ -56,7 +55,7 @@ npx prisma migrate deploy
 npm run dev
 ```
 
-Setelah server aktif, buka [API](http://localhost:7001/), [Swagger UI](http://localhost:7001/docs/), atau [spesifikasi OpenAPI](http://localhost:7001/docs.json). Sesuaikan port pada tautan jika nilai `PORT` berubah.
+Setelah server aktif, buka [Swagger UI](http://localhost:7001/docs/) atau [spesifikasi OpenAPI](http://localhost:7001/docs.json). Endpoint akun tersedia di `/api/v1`. Sesuaikan port pada tautan jika nilai `PORT` berubah.
 
 ## Build
 
@@ -65,14 +64,17 @@ npm run build
 npm start
 ```
 
-TypeScript mengompilasi `src/` ke `build/`. Perintah `npm start` menjalankan `build/index.js`.
+TypeScript mengompilasi server akun ke `build/`. Perintah `npm start` menjalankan `build/index.js`.
 
 ## Struktur proyek
 
-- `src/index.ts` mengatur Express dan rute API.
-- `src/app/` berisi modul API dan middleware.
-- `src/docs/` berisi spesifikasi OpenAPI.
+- `src/index.ts` menjalankan server utama.
+- `src/account/` berisi rute autentikasi dan spesifikasi OpenAPI.
+- `src/app/users/` berisi router, controller, model, dan schema untuk API pengguna.
 - `src/lib/prisma.ts` membuat Prisma Client dan mengatur adapter database.
 - `prisma.config.ts` membaca `DATABASE_URL` untuk Prisma CLI.
 - `prisma/` berisi skema dan migrasi database.
-- `uploads/images/` menyimpan gambar yang tersedia melalui `/public`.
+
+## API akun
+
+API akun PostgreSQL tersedia melalui server utama. Lihat [panduan API akun](docs/api-akun.md) untuk migrasi, email, endpoint, dan Swagger.
