@@ -8,3 +8,6 @@ uploads/images/*
 .vscode/
 .DS_Store
 yarn.lock
+
+# Dokumentasi lokal RumaRapi
+/docs/rumarapi/

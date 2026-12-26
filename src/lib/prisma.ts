@@ -1,16 +1,12 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
-import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-const databaseUrl = process.env.DATABASE_URL || "";
-if (!databaseUrl) {
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
   throw new Error("DATABASE_URL is not set. Check your .env file.");
 }
 
-const adapterUrl = databaseUrl.startsWith("mysql://")
-	? databaseUrl.replace("mysql://", "mariadb://")
-	: databaseUrl;
-
-const adapter = new PrismaMariaDb(adapterUrl);
-
-export const prisma = new PrismaClient({ adapter });
+export const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString }),
+});
