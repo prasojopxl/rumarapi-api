@@ -1,18 +1,10 @@
-node_modules
-dist
-build
-backend/build
-src/log/
+node_modules/
+build/
+log/
 uploads/images/*
-backend/uploads/images/*
-log
-.vscode
-# Keep environment variables out of version control
 .env
-.env.sample
-.env.local
-.env.development
-backend/.env
-backend/.env.sample
-
+.env.*
+!.env.example
+.vscode/
+.DS_Store
 yarn.lock

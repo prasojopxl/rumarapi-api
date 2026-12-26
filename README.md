@@ -1,26 +1,45 @@
-# Compro CMS Monorepo
+# Rumarapi API
 
-## Requirement
-- Node.js minimal v18.17.0
-- MySQL
+REST API berbasis Express, TypeScript, Prisma, dan MySQL. Jalankan semua perintah dari root repositori.
+
+## Persiapan lokal
+
+Gunakan Node.js 22.12+ pada seri 22 atau Node.js 24, npm, dan database MySQL lokal.
+
+```sh
+npm ci
+cp .env.example .env
+```
+
+Sesuaikan `DATABASE_URL` dengan database lokal. Isi `JWT_SECRET` dan `API_TOKEN_ISSUER_KEY` dengan dua nilai rahasia yang berbeda. Isi `EMAIL_USER` dan `EMAIL_PASSWORD` jika menggunakan fitur email.
+
+Buat Prisma Client, terapkan migrasi ke database yang dipilih, lalu jalankan API.
+
+```sh
+npx prisma generate
+npx prisma migrate deploy
+npm run dev
+```
+
+Secara default, API berjalan di [localhost:7001](http://localhost:7001). Ubah `PORT` di `.env` jika diperlukan.
+
+- [Dokumentasi Swagger](http://localhost:7001/docs/)
+- [Spesifikasi OpenAPI](http://localhost:7001/docs.json)
+
+## Build dan menjalankan hasil kompilasi
+
+```sh
+npm run build
+npm start
+```
+
+TypeScript mengompilasi `src/` ke `build/`. Perintah `npm start` menjalankan `build/index.js`.
 
 ## Struktur
-- `frontend` untuk aplikasi UI CMS (Vite + React)
-- `backend` untuk API CMS (Express + TypeScript + Prisma)
 
-## Install
-1. Jalankan `npm install` dari root project.
-
-## Menjalankan Project
-1. Backend (API): `npm run dev:be`
-2. Frontend (UI): `npm run dev:fe`
-
-## Build Project
-1. Build backend: `npm run build:be`
-2. Build frontend: `npm run build:fe`
-3. Build semuanya: `npm run build`
-
-## API Docs (Swagger)
-1. Jalankan backend: `npm run dev:be`
-2. Buka Swagger UI: `http://localhost:7001/docs`
-3. OpenAPI JSON: `http://localhost:7001/docs.json`
+- `src/index.ts` memuat konfigurasi Express dan rute API.
+- `src/app/` berisi modul API dan middleware.
+- `src/docs/` berisi spesifikasi OpenAPI.
+- `src/lib/` berisi konfigurasi Prisma Client.
+- `prisma/` berisi skema dan migrasi database.
+- `uploads/images/` menyimpan gambar yang tersedia melalui `/public`.
