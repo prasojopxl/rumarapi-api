@@ -32,14 +32,15 @@ async function run() {
   const app = require('../build/account/app').default;
   const { prisma } = require('../build/lib/prisma');
   const server = await new Promise(resolve => { const s = app.listen(0,'127.0.0.1',()=>resolve(s)); });
-  const base = `http://127.0.0.1:${server.address().port}/api/v1`, email = `${randomUUID()}@example.test`, pass='A-long-original-password!';
+  const base = `http://127.0.0.1:${server.address().port}/api/v1`, email = `${randomUUID()}@example.test`, pass='1234567890';
   async function request(path, method = 'GET', data, bearer) {
     const r = await fetch(base+path, { method, headers: { ...(data ? { 'Content-Type':'application/json' } : {}), ...(bearer ? { Authorization:`Bearer ${bearer}` } : {}) }, body: data ? JSON.stringify(data) : undefined });
     return { status:r.status, body:await r.json() };
   }
   function lastToken() { const match = messages.at(-1).replace(/=\n/g, '').match(/token=3D([A-Za-z0-9_-]+)/); assert.ok(match, 'email contains token'); return match[1]; }
   try {
-    let r = await request('/auth/register/customer','POST',{fullName:'Test User',email,password:pass}); assert.equal(r.status,201);
+    let r = await request('/auth/register/customer','POST',{fullName:'Test User',email,password:'123456789'}); assert.equal(r.status,422);
+    r = await request('/auth/register/customer','POST',{fullName:'Test User',email,password:pass}); assert.equal(r.status,201);
     const userId = r.body.data.userId; let verification = lastToken();
     r = await request('/auth/login','POST',{email,password:pass}); assert.equal(r.status,403);
     r = await request('/auth/verify-email','POST',{token:verification}); assert.equal(r.status,200);

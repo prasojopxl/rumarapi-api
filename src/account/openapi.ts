@@ -20,7 +20,7 @@ export const accountOpenApi = {
     '/users/{id}': { parameters: [{ in: 'path', name: 'id', required: true, schema: str({ format: 'uuid' }) }], get: operation('Detail pengguna untuk admin', undefined, true), patch: operation('Ubah pengguna untuk admin', 'Profile', true), delete: operation('Nonaktifkan pengguna untuk admin', undefined, true) },
   },
   components: { securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } }, schemas: {
-    Register: object({ ...profile, phone: str({ pattern: '^\\+[1-9][0-9]{8,14}$' }), email: str({ format: 'email', maxLength: 255 }), password: str({ minLength: 15, maxLength: 128 }) }, ['fullName', 'email', 'password']),
+    Register: object({ ...profile, phone: str({ pattern: '^\\+[1-9][0-9]{8,14}$' }), email: str({ format: 'email', maxLength: 255 }), password: str({ minLength: 10, maxLength: 128 }) }, ['fullName', 'email', 'password']),
     Email: object({ email: str({ format: 'email' }) }, ['email']), Token: object({ token: str() }, ['token']), Login: object({ email: str({ format: 'email' }), password: str() }, ['email', 'password']), Refresh: object({ refreshToken: str() }, ['refreshToken']), ResetPassword: object({ token: str(), password: str({ minLength: 15, maxLength: 128 }) }, ['token', 'password']), Profile: { ...object(profile), minProperties: 1 },
   } },
 };

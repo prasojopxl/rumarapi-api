@@ -43,7 +43,7 @@ async function issueToken(userId: string, address: string, purpose: 'verify_emai
   await sendToken(address, purpose === 'verify_email' ? 'verify-email' : 'reset-password', raw);
 }
 router.post('/auth/register/customer', limiter(), async (req, res) => {
-  const v = validate(req, res, Joi.object({ fullName: name.required(), email, phone, password }).required()); if (!v) return;
+  const v = validate(req, res, Joi.object({ fullName: name.required(), email, phone, password: password.min(10) }).required()); if (!v) return;
   if (!mailConfigured()) return problem(res, 503, 'DEPENDENCY_UNAVAILABLE', 'Pengiriman email belum dikonfigurasi.');
   const existing = await prisma.users.findFirst({ where: { email: { equals: v.email, mode: 'insensitive' } } });
   if (existing) return problem(res, 409, 'IDENTITY_IN_USE', 'Email sudah digunakan.');

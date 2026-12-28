@@ -41,7 +41,7 @@ curl -X POST http://localhost:7001/api/v1/auth/register/customer \\
   -d '{"fullName":"Rani Putri","email":"rani@example.com","password":"Contoh-password-panjang-123!"}'
 ```
 
-Password minimal 15 dan maksimal 128 karakter. Nomor telepon opsional menggunakan format E.164, misalnya `+6281234567890`. Respons sukses dibungkus dalam `data` dan `requestId`. Respons kegagalan memakai `application/problem+json`. Endpoint privat memerlukan `Authorization: Bearer <accessToken>`.
+Password pendaftaran minimal 10 dan maksimal 128 karakter. Password baru pada reset minimal 15 dan maksimal 128 karakter. Nomor telepon opsional menggunakan format E.164, misalnya `+6281234567890`. Respons sukses dibungkus dalam `data` dan `requestId`. Respons kegagalan memakai `application/problem+json`. Endpoint privat memerlukan `Authorization: Bearer <accessToken>`.
 
 Permintaan verifikasi ulang dan lupa password memberikan respons umum untuk mengurangi kebocoran informasi akun. Bila email gagal dikirim saat pendaftaran, akun tetap pending. Gunakan endpoint kirim ulang setelah konfigurasi email diperbaiki. Endpoint autentikasi dibatasi lima permintaan per menit per IP dan per endpoint dalam proses server. Untuk beberapa instance, gunakan rate limiter bersama sebelum produksi.
 
