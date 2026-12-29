@@ -1,7 +1,7 @@
 node_modules/
 build/
 log/
-uploads/images/*
+uploads/
 .env
 .env.*
 !.env.example

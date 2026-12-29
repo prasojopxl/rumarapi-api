@@ -7,6 +7,7 @@ datasource db {
 }
 
 model Users {
+  media                                        Media[]
   id                                           String             @id @db.Uuid
   fullName                                     String             @map("full_name") @db.VarChar(150)
   email                                        String             @unique @db.VarChar(255)
@@ -367,4 +368,18 @@ model AuditLogs {
   createdAt           DateTime @map("created_at") @db.Timestamptz(3)
 
   @@map("audit_logs")
+}
+
+model Media {
+  id           String   @id @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  user         Users    @relation(fields: [userId], references: [id], onDelete: Restrict)
+  originalName String   @map("original_name") @db.VarChar(255)
+  mimeType     String   @map("mime_type") @db.VarChar(100)
+  size         Int
+  storageKey   String   @unique @map("storage_key") @db.VarChar(100)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([userId, createdAt])
+  @@map("media")
 }
